@@ -13,5 +13,4 @@
    :tags ["ui" "gui" "slint"]
    :languages ["slint"]
    :extensions {"slint" ["slint"]}
-   :lsp {"slint" {:markers ["slint-project.json"] :single-file true}}
    :capabilities [:process-execution :editor-access]})

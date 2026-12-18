@@ -3,8 +3,6 @@
 # those capabilities when it later fires.
 
 (semantic/register-provider "slint" "treesitter")
-(semantic/register-provider "slint" "lsp")
-
 # ── Fallback highlighting ────────────────────────────────────────────────────
 
 (syntax/define-rules "slint"
@@ -39,7 +37,7 @@
 # the formatter registry pipes through stdin.  Windows has no /dev/stdin.
 
 (unless (= (os/which) :windows)
-  (formatter/register "slint" {:command "slint-lsp" :args @["format" "/dev/stdin"]}))
+  )
 
 # ── Previews ─────────────────────────────────────────────────────────────────
 
@@ -172,3 +170,5 @@
 (keymap/set "space c d" "slint-doctor" :slint-mode)
 (unless (= (os/which) :windows)
   (keymap/set "space c f" "slint-format-buffer" :slint-mode))
+
+(dofile (string (dyn :magma/plugin-dir) "/intel.janet"))
